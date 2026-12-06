@@ -1,6 +1,8 @@
 # EE200 FPGA Frequency Mixer — Spartan-7 RTL implementation
 
-**[Latest FPGA project (v4)](fpga-frequency-mixer/)** — 64×64 frequency-domain image fusion, fixed-point FFT/IFFT, SystemVerilog RTL, cocotb tests, NumPy reference model, Vivado scripts, board constraints and host UART demo.
+**[Latest FPGA project (optimized FFT)](fpga-frequency-mixer/)** — 64×64 frequency-domain image fusion, fixed-point FFT/IFFT, SystemVerilog RTL, cocotb tests, NumPy reference model, Vivado scripts, board constraints and host UART demo.
+
+**December 2026 benchmark:** bit-reversed input addressing reduced post-route LUTs from **27,570 to 14,656 (46.84%)** while preserving 24 BRAM36 and 8 DSP48E1 blocks. Both builds meet the internal 100 MHz clock constraint; optimized setup WNS is +1.029 ns. RTL simulation measured **562,444 cycles/frame (177.80 compute FPS at 100 MHz)** versus 587,404 baseline cycles, with bit-exact outputs across four workloads. Cat/Dog PSNR versus rounded floating point is 50.91 dB. These are compute-only rates; the optimized bitstream has not yet been freshly tested on hardware. See [benchmark methodology and routed reports](fpga-frequency-mixer/docs/BENCHMARK.md).
 
 Archived [implementation timing report](fpga-frequency-mixer/results/timing_impl.txt) records **100 MHz**, setup WNS **+0.243 ns**, hold slack **+0.034 ns**; [utilization](fpga-frequency-mixer/results/utilization_impl.txt) records 27,731 total slice LUTs, 24 BRAM tiles and 8 DSPs. [Reference metrics](fpga-frequency-mixer/results/metrics.json) record 50.91 dB PSNR. [Cocotb result](fpga-frequency-mixer/verification/results.xml) records the end-to-end RTL test passing; it permits a maximum one-pixel-level error. The uploaded project's results directory contains the recorded outputs and bitstream.
 

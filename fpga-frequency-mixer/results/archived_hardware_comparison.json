@@ -1,0 +1,17 @@
+{
+  "scope": "comparison of archived capture, not a fresh board run",
+  "fixed": {
+    "mse": 0.0,
+    "mae": 0.0,
+    "max_abs_error": 0.0,
+    "psnr_db": "inf",
+    "mismatching_pixels": 0
+  },
+  "floating": {
+    "mse": 0.527099609375,
+    "mae": 0.527099609375,
+    "max_abs_error": 1.0,
+    "psnr_db": 50.91187666501454,
+    "mismatching_pixels": 2159
+  }
+}

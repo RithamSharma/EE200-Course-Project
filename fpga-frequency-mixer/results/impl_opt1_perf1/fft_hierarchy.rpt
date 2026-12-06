@@ -1,0 +1,35 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date         : Sun Dec  6 16:18:58 2026
+| Host         : [redacted]
+| Command      : report_utilization -hierarchical -hierarchical_depth 5 -file <project>/results/impl_opt1_perf1/fft_hierarchy.rpt
+| Design       : ee200_uart_top
+| Device       : xc7s50csga324-1
+| Speed File   : -1
+| Design State : Routed
+------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++--------------------+----------------------+------------+------------+---------+------+------+--------+--------+------------+
+|      Instance      |        Module        | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++--------------------+----------------------+------------+------------+---------+------+------+--------+--------+------------+
+| ee200_uart_top     |                (top) |      14656 |      14656 |       0 |    0 | 5293 |     24 |      0 |          8 |
+|   (ee200_uart_top) |                (top) |         27 |         27 |       0 |    0 |   62 |      0 |      0 |          0 |
+|   CORE             | ee200_fpga_mixer_top |      14457 |      14457 |       0 |    0 | 5130 |     24 |      0 |          8 |
+|     (CORE)         | ee200_fpga_mixer_top |        218 |        218 |       0 |    0 |  664 |      0 |      0 |          0 |
+|     FFT            |      fft64_iterative |      14079 |      14079 |       0 |    0 | 4456 |      0 |      0 |          8 |
+|   RX               |              uart_rx |         99 |         99 |       0 |    0 |   54 |      0 |      0 |          0 |
+|   TX               |              uart_tx |         74 |         74 |       0 |    0 |   47 |      0 |      0 |          0 |
++--------------------+----------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

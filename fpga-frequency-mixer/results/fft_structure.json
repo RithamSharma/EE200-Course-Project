@@ -1,0 +1,72 @@
+{
+  "0": {
+    "generic_cell_counts": {
+      "$add": 10,
+      "$sdffe": 23,
+      "$ne": 11,
+      "$reduce_bool": 4,
+      "$reduce_and": 7,
+      "$mem_v2": 5,
+      "$div": 1,
+      "$eq": 13,
+      "$logic_and": 2,
+      "$lt": 3,
+      "$mul": 4,
+      "$neg": 1,
+      "$mux": 91,
+      "$pmux": 6,
+      "$logic_not": 1,
+      "$shl": 4,
+      "$sub": 6
+    },
+    "local_memories": {
+      "mem_im": {
+        "SIZE": 64,
+        "WIDTH": 32,
+        "RD_PORTS": 6,
+        "WR_PORTS": 70
+      },
+      "mem_re": {
+        "SIZE": 64,
+        "WIDTH": 32,
+        "RD_PORTS": 6,
+        "WR_PORTS": 70
+      }
+    }
+  },
+  "1": {
+    "generic_cell_counts": {
+      "$add": 9,
+      "$sdffe": 22,
+      "$ne": 9,
+      "$reduce_bool": 3,
+      "$reduce_and": 6,
+      "$mem_v2": 5,
+      "$div": 1,
+      "$eq": 12,
+      "$logic_and": 2,
+      "$lt": 1,
+      "$mul": 4,
+      "$neg": 1,
+      "$mux": 58,
+      "$pmux": 5,
+      "$logic_not": 1,
+      "$shl": 4,
+      "$sub": 6
+    },
+    "local_memories": {
+      "mem_im": {
+        "SIZE": 64,
+        "WIDTH": 32,
+        "RD_PORTS": 4,
+        "WR_PORTS": 68
+      },
+      "mem_re": {
+        "SIZE": 64,
+        "WIDTH": 32,
+        "RD_PORTS": 4,
+        "WR_PORTS": 68
+      }
+    }
+  }
+}

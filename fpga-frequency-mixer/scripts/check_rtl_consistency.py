@@ -26,5 +26,11 @@ assert 'parameter int DATA_W=32' in top
 assert 'parameter int FRAC=8' in top
 assert 'parameter int CUTOFF=8' in top
 assert 'P_A_ROW,P_A_COL,P_B_ROW,P_B_COL,P_FUSE,P_I_ROW,P_I_COL' in top
-assert 'is_low=(d2 <= CUTOFF*CUTOFF)' in top
+table={int(r):int(c) for r,c in re.findall(r"6'd(\d+): radial_cmax8 = 4'd(\d+)",top)}
+assert len(table)==9
+for r in range(64):
+    for c in range(64):
+        ar,ac=min(r,64-r),min(c,64-c)
+        assert (ar<=8 and ac<=table.get(ar,15)) == (ar*ar+ac*ac<=64)
+assert "is_low = (ar <= 6'd8) && (ac <= {2'b00,cmax});" in top
 print('PASS: RTL constants/control phases are consistent with the Python model specification')

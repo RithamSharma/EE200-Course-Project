@@ -8,3 +8,9 @@ vivado_gui/
 *.dcp
 *.jou
 vivado*.log
+
+results/impl_opt*/
+!results/impl_opt*/
+results/impl_opt*/*
+!results/impl_opt*/fft_hierarchy.rpt
+!results/impl_opt*/fft_timing.rpt

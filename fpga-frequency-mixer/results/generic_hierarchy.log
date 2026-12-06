@@ -1,0 +1,218 @@
+Yosys log excerpt: final statistics (intermediate passes omitted).
+Printing statistics.
+
+=== $paramod$922c27744062cf0d9cde37b24dbb43e24a0f2cd1\uart_rx ===
+
+   Number of wires:                 64
+   Number of wire bits:            429
+   Number of public wires:           9
+   Number of public wire bits:      57
+   Number of ports:                  5
+   Number of port bits:             12
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 61
+     $add                            1
+     $and                            1
+     $eq                             4
+     $logic_not                      2
+     $mux                           18
+     $ne                             8
+     $neg                            1
+     $not                            4
+     $or                             1
+     $pmux                           3
+     $reduce_and                     5
+     $reduce_bool                    2
+     $reduce_or                      2
+     $sdff                           1
+     $sdffe                          5
+     $shift                          2
+     $sub                            1
+
+=== $paramod$922c27744062cf0d9cde37b24dbb43e24a0f2cd1\uart_tx ===
+
+   Number of wires:                 57
+   Number of wire bits:            305
+   Number of public wires:          10
+   Number of public wire bits:      58
+   Number of ports:                  6
+   Number of port bits:             13
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 53
+     $add                            1
+     $eq                             4
+     $logic_not                      2
+     $mux                           16
+     $ne                             7
+     $pmux                           5
+     $reduce_and                     6
+     $reduce_bool                    3
+     $reduce_or                      1
+     $sdffe                          6
+     $shiftx                         1
+     $sub                            1
+
+=== $paramod$c21c97a52836f607a4b76ee131ff2705106cab77\fft64_iterative ===
+
+   Number of wires:                219
+   Number of wire bits:           3737
+   Number of public wires:          48
+   Number of public wire bits:     803
+   Number of ports:                 13
+   Number of port bits:            147
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                192
+     $add                           10
+     $div                            1
+     $eq                            13
+     $logic_and                      2
+     $logic_not                      1
+     $lt                             3
+     $mem_v2                         5
+     $mul                            4
+     $mux                           91
+     $ne                            11
+     $neg                            1
+     $pmux                           6
+     $reduce_and                     7
+     $reduce_bool                    4
+     $sdffe                         23
+     $shl                            4
+     $sub                            6
+
+=== $paramod\ee200_fpga_mixer_top\OPT_BITREV=1'0\ENABLE_PERF=1'1 ===
+
+   Number of wires:                247
+   Number of wire bits:           2711
+   Number of public wires:          73
+   Number of public wire bits:    1158
+   Number of ports:                 14
+   Number of port bits:            304
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                225
+     $add                           11
+     $eq                            21
+     $gt                             1
+     $le                             4
+     $logic_and                      4
+     $logic_not                      3
+     $logic_or                       4
+     $lt                             1
+     $mem_v2                         1
+     $mux                           72
+     $ne                            13
+     $paramod$c21c97a52836f607a4b76ee131ff2705106cab77\fft64_iterative      1
+     $paramod\ram_sdp\WIDTH=s32'00000000000000000000000000100000      6
+     $pmux                          15
+     $reduce_and                    15
+     $reduce_bool                    7
+     $reduce_or                      7
+     $sdff                          14
+     $sdffe                         23
+     $sub                            2
+
+=== $paramod\ram_sdp\WIDTH=s32'00000000000000000000000000100000 ===
+
+   Number of wires:                 10
+   Number of wire bits:            198
+   Number of public wires:           6
+   Number of public wire bits:      90
+   Number of ports:                  6
+   Number of port bits:             90
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  5
+     $dff                            1
+     $mem_v2                         1
+     $mux                            3
+
+=== ee200_uart_top ===
+
+   Number of wires:                128
+   Number of wire bits:            996
+   Number of public wires:          26
+   Number of public wire bits:     600
+   Number of ports:                  5
+   Number of port bits:              5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                117
+     $add                            2
+     $eq                            16
+     $logic_and                      2
+     $logic_not                      3
+     $mux                           35
+     $ne                            16
+     $not                            3
+     $paramod$922c27744062cf0d9cde37b24dbb43e24a0f2cd1\uart_rx      1
+     $paramod$922c27744062cf0d9cde37b24dbb43e24a0f2cd1\uart_tx      1
+     $paramod\ee200_fpga_mixer_top\OPT_BITREV=1'0\ENABLE_PERF=1'1      1
+     $pmux                           9
+     $reduce_and                     6
+     $reduce_bool                    4
+     $reduce_or                      6
+     $sdff                           4
+     $sdffe                          7
+     $shiftx                         1
+
+=== design hierarchy ===
+
+   ee200_uart_top                    1
+     $paramod$922c27744062cf0d9cde37b24dbb43e24a0f2cd1\uart_rx      1
+     $paramod$922c27744062cf0d9cde37b24dbb43e24a0f2cd1\uart_tx      1
+     $paramod\ee200_fpga_mixer_top\OPT_BITREV=1'0\ENABLE_PERF=1'1      1
+       $paramod$c21c97a52836f607a4b76ee131ff2705106cab77\fft64_iterative      1
+       $paramod\ram_sdp\WIDTH=s32'00000000000000000000000000100000      6
+
+   Number of wires:                775
+   Number of wire bits:           9366
+   Number of public wires:         202
+   Number of public wire bits:    3216
+   Number of ports:                 79
+   Number of port bits:           1021
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                668
+     $add                           25
+     $and                            1
+     $dff                            6
+     $div                            1
+     $eq                            58
+     $gt                             1
+     $le                             4
+     $logic_and                      8
+     $logic_not                     11
+     $logic_or                       4
+     $lt                             4
+     $mem_v2                        12
+     $mul                            4
+     $mux                          250
+     $ne                            55
+     $neg                            2
+     $not                            7
+     $or                             1
+     $pmux                          38
+     $reduce_and                    39
+     $reduce_bool                   20
+     $reduce_or                     16
+     $sdff                          19
+     $sdffe                         64
+     $shift                          2
+     $shiftx                         2
+     $shl                            4
+     $sub                           10
+
+End of script. Logfile hash: d30b58ed58, CPU: user 1.24s system 0.02s, MEM: 27.67 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 15% 5x opt_clean (0 sec), 14% 1x proc_mux (0 sec), ...

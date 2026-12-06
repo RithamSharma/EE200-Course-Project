@@ -4,7 +4,8 @@
 module fft64_iterative #(
     parameter int DATA_W = 32,
     parameter int FRAC   = 8,
-    parameter int TW_FRAC= 15
+    parameter int TW_FRAC= 15,
+    parameter bit OPT_BITREV = 0
 )(
     input  logic clk,
     input  logic rst,
@@ -179,8 +180,8 @@ module fft64_iterative #(
       end
     end else begin
       if (state==S_IDLE && load_we) begin
-        mem_re[load_addr] <= load_re;
-        mem_im[load_addr] <= load_im;
+        mem_re[OPT_BITREV ? bitrev6(load_addr) : load_addr] <= load_re;
+        mem_im[OPT_BITREV ? bitrev6(load_addr) : load_addr] <= load_im;
       end
 
       case(state)
@@ -188,11 +189,13 @@ module fft64_iterative #(
           if(start) begin
             inverse_q <= inverse;
             br_i <= 0;
-            state <= S_BITREV;
+            // The optimized loader already placed samples in bit-reversed order.
+            stage <= 0; grp <= 0; j <= 0;
+            state <= OPT_BITREV ? S_BFLY_ADDR : S_BITREV;
           end
         end
 
-        S_BITREV: begin
+        S_BITREV: if (!OPT_BITREV) begin
           if(br_i < 64) begin
             rev = bitrev6(br_i[5:0]);
             if(br_i[5:0] < rev) begin
@@ -208,6 +211,8 @@ module fft64_iterative #(
             j <= 0;
             state <= S_BFLY_ADDR;
           end
+        end else begin
+          state <= S_IDLE; // unreachable when optimized
         end
 
         // Stage 1: register addresses/twiddle.  This isolates stage/group/j

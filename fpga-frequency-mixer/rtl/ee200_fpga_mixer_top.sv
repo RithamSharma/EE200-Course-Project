@@ -6,7 +6,9 @@ module ee200_fpga_mixer_top #(
   parameter int N=64,
   parameter int DATA_W=32,
   parameter int FRAC=8,
-  parameter int CUTOFF=8
+  parameter int CUTOFF=8,
+  parameter bit OPT_BITREV=0,
+  parameter bit ENABLE_PERF=1
 )(
   input  logic clk,
   input  logic rst,
@@ -19,7 +21,9 @@ module ee200_fpga_mixer_top #(
   output logic done,
   input  logic [11:0] out_addr,
   output logic [7:0] out_pixel,
-  output logic out_valid
+  output logic out_valid,
+  output logic [31:0] perf_total,
+  output logic [223:0] perf_phases
 );
   localparam int SIZE=4096;
   typedef enum logic [4:0] {
@@ -51,7 +55,7 @@ module ee200_fpga_mixer_top #(
   logic [5:0] fft_load_addr;
   logic [5:0] fft_result_addr;
   logic signed [DATA_W-1:0] fft_load_re,fft_load_im,fft_result_re,fft_result_im;
-  fft64_iterative #(.DATA_W(DATA_W),.FRAC(FRAC)) FFT(
+  fft64_iterative #(.DATA_W(DATA_W),.FRAC(FRAC),.OPT_BITREV(OPT_BITREV)) FFT(
     .clk,.rst,.load_we(fft_load_we),.load_addr(fft_load_addr),.load_re(fft_load_re),.load_im(fft_load_im),
     .start(fft_start),.inverse(fft_inverse),.busy(fft_busy),.done(fft_done),
     .result_addr(fft_result_addr),.result_re(fft_result_re),.result_im(fft_result_im));
@@ -206,5 +210,24 @@ module ee200_fpga_mixer_top #(
       endcase
     end
   end
+  // Count exactly the busy edges from accepted start to first done.
+  // Each busy edge belongs to one phase, including controller overhead.
+  // Packed words [32*i +: 32] follow the phase enum order.
+  generate if (ENABLE_PERF) begin : PERF
+    integer pi;
+    always_ff @(posedge clk) begin
+      if(rst || (state==S_IDLE && start)) begin
+        perf_total <= 0;
+        perf_phases <= 0;
+      end else if(busy) begin
+        perf_total <= perf_total + 1;
+        for(pi=0; pi<7; pi=pi+1)
+          if(phase==pi) perf_phases[32*pi +: 32] <= perf_phases[32*pi +: 32]+1;
+      end
+    end
+  end else begin : NO_PERF
+    assign perf_total = 0;
+    assign perf_phases = 0;
+  end endgenerate
   always_comb begin busy=(state!=S_IDLE)&&(state!=S_DONE); done=(state==S_DONE); end
 endmodule

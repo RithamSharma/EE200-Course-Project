@@ -1,0 +1,38 @@
+Yosys log excerpt: final statistics (intermediate passes omitted).
+Printing statistics.
+
+=== fft64_iterative ===
+
+   Number of wires:                172
+   Number of wire bits:           2842
+   Number of public wires:          47
+   Number of public wire bits:     797
+   Number of ports:                 13
+   Number of port bits:            147
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                149
+     $add                            9
+     $div                            1
+     $eq                            12
+     $logic_and                      2
+     $logic_not                      1
+     $lt                             1
+     $mem_v2                         5
+     $mul                            4
+     $mux                           58
+     $ne                             9
+     $neg                            1
+     $pmux                           5
+     $reduce_and                     6
+     $reduce_bool                    3
+     $sdffe                         22
+     $shl                            4
+     $sub                            6
+
+9. Executing JSON backend.
+
+End of script. Logfile hash: 06992d6e07, CPU: user 0.50s system 0.01s, MEM: 22.93 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 16% 1x proc_mux (0 sec), 16% 2x read_verilog (0 sec), ...

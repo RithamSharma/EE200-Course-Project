@@ -1,0 +1,2 @@
+PASS UART counter readback: 562444 cycles, sum 562444
+verification/tb_uart_perf.sv:45: $finish called at 12208320000 (1ps)

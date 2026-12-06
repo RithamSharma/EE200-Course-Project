@@ -1,0 +1,410 @@
+[
+  {
+    "case": "catdog",
+    "opt_bitrev": 0,
+    "cycles": 587404,
+    "phase_cycles": {
+      "A_row": 94466,
+      "A_col": 94466,
+      "B_row": 94466,
+      "B_col": 94466,
+      "fuse": 12288,
+      "I_row": 98626,
+      "I_col": 98626
+    },
+    "kernel_state_cycles": {
+      "idle": 111372,
+      "bitrev": 24960,
+      "address": 73728,
+      "read": 73728,
+      "multiply": 73728,
+      "accumulate": 73728,
+      "scale": 73728,
+      "write": 73728,
+      "normalize": 8320,
+      "done": 384
+    },
+    "radix_stage_cycles": {
+      "0": 73728,
+      "1": 73728,
+      "2": 73728,
+      "3": 73728,
+      "4": 73728,
+      "5": 73728
+    },
+    "reference_clock_mhz": 100,
+    "compute_fps": 170.24058399329934,
+    "latency_ms": 5.87404,
+    "fixed": {
+      "mse": 0.0,
+      "mae": 0.0,
+      "max_abs_error": 0.0,
+      "psnr_db": "inf",
+      "mismatching_pixels": 0
+    },
+    "floating": {
+      "mse": 0.527099609375,
+      "mae": 0.527099609375,
+      "max_abs_error": 1.0,
+      "psnr_db": 50.91187666501454,
+      "mismatching_pixels": 2159
+    }
+  },
+  {
+    "case": "random",
+    "opt_bitrev": 0,
+    "cycles": 587404,
+    "phase_cycles": {
+      "A_row": 94466,
+      "A_col": 94466,
+      "B_row": 94466,
+      "B_col": 94466,
+      "fuse": 12288,
+      "I_row": 98626,
+      "I_col": 98626
+    },
+    "kernel_state_cycles": {
+      "idle": 111372,
+      "bitrev": 24960,
+      "address": 73728,
+      "read": 73728,
+      "multiply": 73728,
+      "accumulate": 73728,
+      "scale": 73728,
+      "write": 73728,
+      "normalize": 8320,
+      "done": 384
+    },
+    "radix_stage_cycles": {
+      "0": 73728,
+      "1": 73728,
+      "2": 73728,
+      "3": 73728,
+      "4": 73728,
+      "5": 73728
+    },
+    "reference_clock_mhz": 100,
+    "compute_fps": 170.24058399329934,
+    "latency_ms": 5.87404,
+    "fixed": {
+      "mse": 0.0,
+      "mae": 0.0,
+      "max_abs_error": 0.0,
+      "psnr_db": "inf",
+      "mismatching_pixels": 0
+    },
+    "floating": {
+      "mse": 0.50439453125,
+      "mae": 0.50439453125,
+      "max_abs_error": 1.0,
+      "psnr_db": 51.10309991652083,
+      "mismatching_pixels": 2066
+    }
+  },
+  {
+    "case": "impulse",
+    "opt_bitrev": 0,
+    "cycles": 587404,
+    "phase_cycles": {
+      "A_row": 94466,
+      "A_col": 94466,
+      "B_row": 94466,
+      "B_col": 94466,
+      "fuse": 12288,
+      "I_row": 98626,
+      "I_col": 98626
+    },
+    "kernel_state_cycles": {
+      "idle": 111372,
+      "bitrev": 24960,
+      "address": 73728,
+      "read": 73728,
+      "multiply": 73728,
+      "accumulate": 73728,
+      "scale": 73728,
+      "write": 73728,
+      "normalize": 8320,
+      "done": 384
+    },
+    "radix_stage_cycles": {
+      "0": 73728,
+      "1": 73728,
+      "2": 73728,
+      "3": 73728,
+      "4": 73728,
+      "5": 73728
+    },
+    "reference_clock_mhz": 100,
+    "compute_fps": 170.24058399329934,
+    "latency_ms": 5.87404,
+    "fixed": {
+      "mse": 0.0,
+      "mae": 0.0,
+      "max_abs_error": 0.0,
+      "psnr_db": "inf",
+      "mismatching_pixels": 0
+    },
+    "floating": {
+      "mse": 0.08154296875,
+      "mae": 0.08154296875,
+      "max_abs_error": 1.0,
+      "psnr_db": 59.0169384202412,
+      "mismatching_pixels": 334
+    }
+  },
+  {
+    "case": "constant",
+    "opt_bitrev": 0,
+    "cycles": 587404,
+    "phase_cycles": {
+      "A_row": 94466,
+      "A_col": 94466,
+      "B_row": 94466,
+      "B_col": 94466,
+      "fuse": 12288,
+      "I_row": 98626,
+      "I_col": 98626
+    },
+    "kernel_state_cycles": {
+      "idle": 111372,
+      "bitrev": 24960,
+      "address": 73728,
+      "read": 73728,
+      "multiply": 73728,
+      "accumulate": 73728,
+      "scale": 73728,
+      "write": 73728,
+      "normalize": 8320,
+      "done": 384
+    },
+    "radix_stage_cycles": {
+      "0": 73728,
+      "1": 73728,
+      "2": 73728,
+      "3": 73728,
+      "4": 73728,
+      "5": 73728
+    },
+    "reference_clock_mhz": 100,
+    "compute_fps": 170.24058399329934,
+    "latency_ms": 5.87404,
+    "fixed": {
+      "mse": 0.0,
+      "mae": 0.0,
+      "max_abs_error": 0.0,
+      "psnr_db": "inf",
+      "mismatching_pixels": 0
+    },
+    "floating": {
+      "mse": 0.997314453125,
+      "mae": 0.997314453125,
+      "max_abs_error": 1.0,
+      "psnr_db": 48.1424824796725,
+      "mismatching_pixels": 4085
+    }
+  },
+  {
+    "case": "catdog",
+    "opt_bitrev": 1,
+    "cycles": 562444,
+    "phase_cycles": {
+      "A_row": 90306,
+      "A_col": 90306,
+      "B_row": 90306,
+      "B_col": 90306,
+      "fuse": 12288,
+      "I_row": 94466,
+      "I_col": 94466
+    },
+    "kernel_state_cycles": {
+      "idle": 111372,
+      "bitrev": 0,
+      "address": 73728,
+      "read": 73728,
+      "multiply": 73728,
+      "accumulate": 73728,
+      "scale": 73728,
+      "write": 73728,
+      "normalize": 8320,
+      "done": 384
+    },
+    "radix_stage_cycles": {
+      "0": 73728,
+      "1": 73728,
+      "2": 73728,
+      "3": 73728,
+      "4": 73728,
+      "5": 73728
+    },
+    "reference_clock_mhz": 100,
+    "compute_fps": 177.79547830539573,
+    "latency_ms": 5.62444,
+    "fixed": {
+      "mse": 0.0,
+      "mae": 0.0,
+      "max_abs_error": 0.0,
+      "psnr_db": "inf",
+      "mismatching_pixels": 0
+    },
+    "floating": {
+      "mse": 0.527099609375,
+      "mae": 0.527099609375,
+      "max_abs_error": 1.0,
+      "psnr_db": 50.91187666501454,
+      "mismatching_pixels": 2159
+    }
+  },
+  {
+    "case": "random",
+    "opt_bitrev": 1,
+    "cycles": 562444,
+    "phase_cycles": {
+      "A_row": 90306,
+      "A_col": 90306,
+      "B_row": 90306,
+      "B_col": 90306,
+      "fuse": 12288,
+      "I_row": 94466,
+      "I_col": 94466
+    },
+    "kernel_state_cycles": {
+      "idle": 111372,
+      "bitrev": 0,
+      "address": 73728,
+      "read": 73728,
+      "multiply": 73728,
+      "accumulate": 73728,
+      "scale": 73728,
+      "write": 73728,
+      "normalize": 8320,
+      "done": 384
+    },
+    "radix_stage_cycles": {
+      "0": 73728,
+      "1": 73728,
+      "2": 73728,
+      "3": 73728,
+      "4": 73728,
+      "5": 73728
+    },
+    "reference_clock_mhz": 100,
+    "compute_fps": 177.79547830539573,
+    "latency_ms": 5.62444,
+    "fixed": {
+      "mse": 0.0,
+      "mae": 0.0,
+      "max_abs_error": 0.0,
+      "psnr_db": "inf",
+      "mismatching_pixels": 0
+    },
+    "floating": {
+      "mse": 0.50439453125,
+      "mae": 0.50439453125,
+      "max_abs_error": 1.0,
+      "psnr_db": 51.10309991652083,
+      "mismatching_pixels": 2066
+    }
+  },
+  {
+    "case": "impulse",
+    "opt_bitrev": 1,
+    "cycles": 562444,
+    "phase_cycles": {
+      "A_row": 90306,
+      "A_col": 90306,
+      "B_row": 90306,
+      "B_col": 90306,
+      "fuse": 12288,
+      "I_row": 94466,
+      "I_col": 94466
+    },
+    "kernel_state_cycles": {
+      "idle": 111372,
+      "bitrev": 0,
+      "address": 73728,
+      "read": 73728,
+      "multiply": 73728,
+      "accumulate": 73728,
+      "scale": 73728,
+      "write": 73728,
+      "normalize": 8320,
+      "done": 384
+    },
+    "radix_stage_cycles": {
+      "0": 73728,
+      "1": 73728,
+      "2": 73728,
+      "3": 73728,
+      "4": 73728,
+      "5": 73728
+    },
+    "reference_clock_mhz": 100,
+    "compute_fps": 177.79547830539573,
+    "latency_ms": 5.62444,
+    "fixed": {
+      "mse": 0.0,
+      "mae": 0.0,
+      "max_abs_error": 0.0,
+      "psnr_db": "inf",
+      "mismatching_pixels": 0
+    },
+    "floating": {
+      "mse": 0.08154296875,
+      "mae": 0.08154296875,
+      "max_abs_error": 1.0,
+      "psnr_db": 59.0169384202412,
+      "mismatching_pixels": 334
+    }
+  },
+  {
+    "case": "constant",
+    "opt_bitrev": 1,
+    "cycles": 562444,
+    "phase_cycles": {
+      "A_row": 90306,
+      "A_col": 90306,
+      "B_row": 90306,
+      "B_col": 90306,
+      "fuse": 12288,
+      "I_row": 94466,
+      "I_col": 94466
+    },
+    "kernel_state_cycles": {
+      "idle": 111372,
+      "bitrev": 0,
+      "address": 73728,
+      "read": 73728,
+      "multiply": 73728,
+      "accumulate": 73728,
+      "scale": 73728,
+      "write": 73728,
+      "normalize": 8320,
+      "done": 384
+    },
+    "radix_stage_cycles": {
+      "0": 73728,
+      "1": 73728,
+      "2": 73728,
+      "3": 73728,
+      "4": 73728,
+      "5": 73728
+    },
+    "reference_clock_mhz": 100,
+    "compute_fps": 177.79547830539573,
+    "latency_ms": 5.62444,
+    "fixed": {
+      "mse": 0.0,
+      "mae": 0.0,
+      "max_abs_error": 0.0,
+      "psnr_db": "inf",
+      "mismatching_pixels": 0
+    },
+    "floating": {
+      "mse": 0.997314453125,
+      "mae": 0.997314453125,
+      "max_abs_error": 1.0,
+      "psnr_db": 48.1424824796725,
+      "mismatching_pixels": 4085
+    }
+  }
+]
