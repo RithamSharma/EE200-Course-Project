@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+.Xil/
+obj_dir/
+sim_build/
+vivado_gui/
+*.dcp
+*.jou
+vivado*.log

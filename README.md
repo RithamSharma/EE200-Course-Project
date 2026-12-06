@@ -1,3 +1,13 @@
+# EE200 FPGA Frequency Mixer — Spartan-7 RTL implementation
+
+**[Latest FPGA project (v4)](fpga-frequency-mixer/)** — 64×64 frequency-domain image fusion, fixed-point FFT/IFFT, SystemVerilog RTL, cocotb tests, NumPy reference model, Vivado scripts, board constraints and host UART demo.
+
+Archived [implementation timing report](fpga-frequency-mixer/results/timing_impl.txt) records **100 MHz**, setup WNS **+0.243 ns**, hold slack **+0.034 ns**; [utilization](fpga-frequency-mixer/results/utilization_impl.txt) records 27,731 total slice LUTs, 24 BRAM tiles and 8 DSPs. [Reference metrics](fpga-frequency-mixer/results/metrics.json) record 50.91 dB PSNR. [Cocotb result](fpga-frequency-mixer/verification/results.xml) records the end-to-end RTL test passing; it permits a maximum one-pixel-level error. The uploaded project's results directory contains the recorded outputs and bitstream.
+
+The original software-only EE200 project is retained below.
+
+---
+
 [README.md](https://github.com/user-attachments/files/27586286/README.md)
 # EE200 Summer 2025 - Signal Processing Project
 

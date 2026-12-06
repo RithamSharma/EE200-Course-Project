@@ -1,0 +1,20 @@
+{
+  "scope": "software/fixed-point audit; NOT RTL simulation or FPGA timing",
+  "original_shifted_vs_unshifted_max_abs_error": 0.0,
+  "fft_impulse_max_lsb_error": 0,
+  "random_fft_cases": 200,
+  "random_fft_max_roundtrip_integer_sample_error": 1,
+  "random_fft_worst_forward_complex_abs_error": 0.4140625,
+  "catdog": {
+    "mse": 0.527099609375,
+    "mae": 0.527099609375,
+    "max_abs_error": 1.0,
+    "psnr_db": 50.91187666501454
+  },
+  "random_image_cases": 25,
+  "random_images_worst_psnr_db": 51.015697022951755,
+  "random_images_worst_max_abs_pixel_error": 1.0,
+  "random_images_worst_mse": 0.5146484375,
+  "verification_vector_max_pixel_error_vs_model": 0,
+  "pass": true
+}

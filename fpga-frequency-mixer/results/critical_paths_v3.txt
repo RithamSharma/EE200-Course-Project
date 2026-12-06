@@ -1,0 +1,1501 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date         : Wed Sep 16 14:12:38 2026
+| Host         : ritham-omenlaptop15ek0xxx running 64-bit Garuda Linux Temeraire
+| Command      : report_timing -delay_type max -max_paths 20 -sort_by group -file /home/rithams/Downloads/EE200-FPGA-Frequency-Mixer-v4/results/critical_paths_v3.txt
+| Design       : ee200_fpga_mixer_top
+| Device       : 7s50-csga324
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Synthesized
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             2.678ns  (required time - arrival time)
+  Source:                 FFT/j_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            FFT/p_ii_q0/B[12]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.692ns  (logic 2.473ns (36.956%)  route 4.219ns (63.044%))
+  Logic Levels:           8  (CARRY4=3 LUT1=1 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.062ns = ( 12.062 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.385ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.905     0.905 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.705    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.801 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.584     2.385    FFT/clk_IBUF_BUFG
+                         FDRE                                         r  FFT/j_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.456     2.841 r  FFT/j_reg[0]/Q
+                         net (fo=16, unplaced)        1.019     3.860    FFT/j_reg_n_0_[0]
+                         LUT6 (Prop_lut6_I0_O)        0.295     4.155 r  FFT/g0_b0_i_7/O
+                         net (fo=2, unplaced)         0.460     4.615    FFT/g0_b0_i_7_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.739 r  FFT/g0_b0_i_5/O
+                         net (fo=32, unplaced)        0.520     5.259    FFT/sel[4]
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.383 f  FFT/g0_b0__0/O
+                         net (fo=2, unplaced)         0.460     5.843    FFT/g0_b0__0_n_0
+                         LUT1 (Prop_lut1_I0_O)        0.124     5.967 r  FFT/p_ri_q0_i_120/O
+                         net (fo=1, unplaced)         0.333     6.300    FFT/p_ri_q0_i_120_n_0
+                         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.595     6.895 r  FFT/p_ri_q0_i_38/CO[3]
+                         net (fo=1, unplaced)         0.009     6.904    FFT/p_ri_q0_i_38_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.021 r  FFT/p_ri_q0_i_37/CO[3]
+                         net (fo=1, unplaced)         0.000     7.021    FFT/p_ri_q0_i_37_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.331     7.352 r  FFT/p_ri_q0_i_36/O[3]
+                         net (fo=1, unplaced)         0.618     7.970    FFT/wi_q2[12]
+                         LUT4 (Prop_lut4_I1_O)        0.307     8.277 r  FFT/p_ri_q0_i_4/O
+                         net (fo=4, unplaced)         0.800     9.077    FFT/p_ri_q0_i_4_n_0
+                         DSP48E1                                      r  FFT/p_ii_q0/B[12]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  clk
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.772    10.772 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.532    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.623 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.439    12.062    FFT/clk_IBUF_BUFG
+                         DSP48E1                                      r  FFT/p_ii_q0/CLK
+                         clock pessimism              0.178    12.240    <hidden>
+                         clock uncertainty           -0.035    12.205    <hidden>
+                         DSP48E1 (Setup_dsp48e1_CLK_B[12])
+                                                     -0.450    11.755    FFT/p_ii_q0
+  -------------------------------------------------------------------
+                         required time                         11.755    <hidden>
+                         arrival time                          -9.077    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  2.678    <hidden>
+
+Slack (MET) :             2.678ns  (required time - arrival time)
+  Source:                 FFT/j_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            FFT/p_ri_q0/B[12]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.692ns  (logic 2.473ns (36.956%)  route 4.219ns (63.044%))
+  Logic Levels:           8  (CARRY4=3 LUT1=1 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.062ns = ( 12.062 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.385ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.905     0.905 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.705    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.801 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.584     2.385    FFT/clk_IBUF_BUFG
+                         FDRE                                         r  FFT/j_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.456     2.841 r  FFT/j_reg[0]/Q
+                         net (fo=16, unplaced)        1.019     3.860    FFT/j_reg_n_0_[0]
+                         LUT6 (Prop_lut6_I0_O)        0.295     4.155 r  FFT/g0_b0_i_7/O
+                         net (fo=2, unplaced)         0.460     4.615    FFT/g0_b0_i_7_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.739 r  FFT/g0_b0_i_5/O
+                         net (fo=32, unplaced)        0.520     5.259    FFT/sel[4]
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.383 f  FFT/g0_b0__0/O
+                         net (fo=2, unplaced)         0.460     5.843    FFT/g0_b0__0_n_0
+                         LUT1 (Prop_lut1_I0_O)        0.124     5.967 r  FFT/p_ri_q0_i_120/O
+                         net (fo=1, unplaced)         0.333     6.300    FFT/p_ri_q0_i_120_n_0
+                         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.595     6.895 r  FFT/p_ri_q0_i_38/CO[3]
+                         net (fo=1, unplaced)         0.009     6.904    FFT/p_ri_q0_i_38_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.021 r  FFT/p_ri_q0_i_37/CO[3]
+                         net (fo=1, unplaced)         0.000     7.021    FFT/p_ri_q0_i_37_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.331     7.352 r  FFT/p_ri_q0_i_36/O[3]
+                         net (fo=1, unplaced)         0.618     7.970    FFT/wi_q2[12]
+                         LUT4 (Prop_lut4_I1_O)        0.307     8.277 r  FFT/p_ri_q0_i_4/O
+                         net (fo=4, unplaced)         0.800     9.077    FFT/p_ri_q0_i_4_n_0
+                         DSP48E1                                      r  FFT/p_ri_q0/B[12]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  clk
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.772    10.772 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.532    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.623 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.439    12.062    FFT/clk_IBUF_BUFG
+                         DSP48E1                                      r  FFT/p_ri_q0/CLK
+                         clock pessimism              0.178    12.240    <hidden>
+                         clock uncertainty           -0.035    12.205    <hidden>
+                         DSP48E1 (Setup_dsp48e1_CLK_B[12])
+                                                     -0.450    11.755    FFT/p_ri_q0
+  -------------------------------------------------------------------
+                         required time                         11.755    <hidden>
+                         arrival time                          -9.077    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  2.678    <hidden>
+
+Slack (MET) :             2.766ns  (required time - arrival time)
+  Source:                 FFT/j_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            FFT/p_ii_q_reg/A[12]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.692ns  (logic 2.473ns (36.956%)  route 4.219ns (63.044%))
+  Logic Levels:           8  (CARRY4=3 LUT1=1 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.062ns = ( 12.062 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.385ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.905     0.905 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.705    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.801 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.584     2.385    FFT/clk_IBUF_BUFG
+                         FDRE                                         r  FFT/j_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.456     2.841 r  FFT/j_reg[0]/Q
+                         net (fo=16, unplaced)        1.019     3.860    FFT/j_reg_n_0_[0]
+                         LUT6 (Prop_lut6_I0_O)        0.295     4.155 r  FFT/g0_b0_i_7/O
+                         net (fo=2, unplaced)         0.460     4.615    FFT/g0_b0_i_7_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.739 r  FFT/g0_b0_i_5/O
+                         net (fo=32, unplaced)        0.520     5.259    FFT/sel[4]
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.383 f  FFT/g0_b0__0/O
+                         net (fo=2, unplaced)         0.460     5.843    FFT/g0_b0__0_n_0
+                         LUT1 (Prop_lut1_I0_O)        0.124     5.967 r  FFT/p_ri_q0_i_120/O
+                         net (fo=1, unplaced)         0.333     6.300    FFT/p_ri_q0_i_120_n_0
+                         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.595     6.895 r  FFT/p_ri_q0_i_38/CO[3]
+                         net (fo=1, unplaced)         0.009     6.904    FFT/p_ri_q0_i_38_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.021 r  FFT/p_ri_q0_i_37/CO[3]
+                         net (fo=1, unplaced)         0.000     7.021    FFT/p_ri_q0_i_37_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.331     7.352 r  FFT/p_ri_q0_i_36/O[3]
+                         net (fo=1, unplaced)         0.618     7.970    FFT/wi_q2[12]
+                         LUT4 (Prop_lut4_I1_O)        0.307     8.277 r  FFT/p_ri_q0_i_4/O
+                         net (fo=4, unplaced)         0.800     9.077    FFT/p_ri_q0_i_4_n_0
+                         DSP48E1                                      r  FFT/p_ii_q_reg/A[12]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  clk
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.772    10.772 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.532    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.623 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.439    12.062    FFT/clk_IBUF_BUFG
+                         DSP48E1                                      r  FFT/p_ii_q_reg/CLK
+                         clock pessimism              0.178    12.240    <hidden>
+                         clock uncertainty           -0.035    12.205    <hidden>
+                         DSP48E1 (Setup_dsp48e1_CLK_A[12])
+                                                     -0.362    11.843    FFT/p_ii_q_reg
+  -------------------------------------------------------------------
+                         required time                         11.843    <hidden>
+                         arrival time                          -9.077    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  2.766    <hidden>
+
+Slack (MET) :             2.766ns  (required time - arrival time)
+  Source:                 FFT/j_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            FFT/p_ri_q_reg/A[12]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.692ns  (logic 2.473ns (36.956%)  route 4.219ns (63.044%))
+  Logic Levels:           8  (CARRY4=3 LUT1=1 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.062ns = ( 12.062 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.385ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.905     0.905 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.705    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.801 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.584     2.385    FFT/clk_IBUF_BUFG
+                         FDRE                                         r  FFT/j_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.456     2.841 r  FFT/j_reg[0]/Q
+                         net (fo=16, unplaced)        1.019     3.860    FFT/j_reg_n_0_[0]
+                         LUT6 (Prop_lut6_I0_O)        0.295     4.155 r  FFT/g0_b0_i_7/O
+                         net (fo=2, unplaced)         0.460     4.615    FFT/g0_b0_i_7_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.739 r  FFT/g0_b0_i_5/O
+                         net (fo=32, unplaced)        0.520     5.259    FFT/sel[4]
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.383 f  FFT/g0_b0__0/O
+                         net (fo=2, unplaced)         0.460     5.843    FFT/g0_b0__0_n_0
+                         LUT1 (Prop_lut1_I0_O)        0.124     5.967 r  FFT/p_ri_q0_i_120/O
+                         net (fo=1, unplaced)         0.333     6.300    FFT/p_ri_q0_i_120_n_0
+                         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.595     6.895 r  FFT/p_ri_q0_i_38/CO[3]
+                         net (fo=1, unplaced)         0.009     6.904    FFT/p_ri_q0_i_38_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.021 r  FFT/p_ri_q0_i_37/CO[3]
+                         net (fo=1, unplaced)         0.000     7.021    FFT/p_ri_q0_i_37_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.331     7.352 r  FFT/p_ri_q0_i_36/O[3]
+                         net (fo=1, unplaced)         0.618     7.970    FFT/wi_q2[12]
+                         LUT4 (Prop_lut4_I1_O)        0.307     8.277 r  FFT/p_ri_q0_i_4/O
+                         net (fo=4, unplaced)         0.800     9.077    FFT/p_ri_q0_i_4_n_0
+                         DSP48E1                                      r  FFT/p_ri_q_reg/A[12]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  clk
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.772    10.772 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.532    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.623 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.439    12.062    FFT/clk_IBUF_BUFG
+                         DSP48E1                                      r  FFT/p_ri_q_reg/CLK
+                         clock pessimism              0.178    12.240    <hidden>
+                         clock uncertainty           -0.035    12.205    <hidden>
+                         DSP48E1 (Setup_dsp48e1_CLK_A[12])
+                                                     -0.362    11.843    FFT/p_ri_q_reg
+  -------------------------------------------------------------------
+                         required time                         11.843    <hidden>
+                         arrival time                          -9.077    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  2.766    <hidden>
+
+Slack (MET) :             2.795ns  (required time - arrival time)
+  Source:                 FFT/j_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            FFT/p_ii_q0/B[8]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.575ns  (logic 2.356ns (35.834%)  route 4.219ns (64.166%))
+  Logic Levels:           7  (CARRY4=2 LUT1=1 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.062ns = ( 12.062 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.385ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.905     0.905 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.705    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.801 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.584     2.385    FFT/clk_IBUF_BUFG
+                         FDRE                                         r  FFT/j_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.456     2.841 r  FFT/j_reg[0]/Q
+                         net (fo=16, unplaced)        1.019     3.860    FFT/j_reg_n_0_[0]
+                         LUT6 (Prop_lut6_I0_O)        0.295     4.155 r  FFT/g0_b0_i_7/O
+                         net (fo=2, unplaced)         0.460     4.615    FFT/g0_b0_i_7_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.739 r  FFT/g0_b0_i_5/O
+                         net (fo=32, unplaced)        0.520     5.259    FFT/sel[4]
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.383 f  FFT/g0_b0__0/O
+                         net (fo=2, unplaced)         0.460     5.843    FFT/g0_b0__0_n_0
+                         LUT1 (Prop_lut1_I0_O)        0.124     5.967 r  FFT/p_ri_q0_i_120/O
+                         net (fo=1, unplaced)         0.333     6.300    FFT/p_ri_q0_i_120_n_0
+                         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.595     6.895 r  FFT/p_ri_q0_i_38/CO[3]
+                         net (fo=1, unplaced)         0.009     6.904    FFT/p_ri_q0_i_38_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.331     7.235 r  FFT/p_ri_q0_i_37/O[3]
+                         net (fo=1, unplaced)         0.618     7.853    FFT/wi_q2[8]
+                         LUT4 (Prop_lut4_I1_O)        0.307     8.160 r  FFT/p_ri_q0_i_8/O
+                         net (fo=4, unplaced)         0.800     8.960    FFT/p_ri_q0_i_8_n_0
+                         DSP48E1                                      r  FFT/p_ii_q0/B[8]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  clk
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.772    10.772 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.532    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.623 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.439    12.062    FFT/clk_IBUF_BUFG
+                         DSP48E1                                      r  FFT/p_ii_q0/CLK
+                         clock pessimism              0.178    12.240    <hidden>
+                         clock uncertainty           -0.035    12.205    <hidden>
+                         DSP48E1 (Setup_dsp48e1_CLK_B[8])
+                                                     -0.450    11.755    FFT/p_ii_q0
+  -------------------------------------------------------------------
+                         required time                         11.755    <hidden>
+                         arrival time                          -8.960    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  2.795    <hidden>
+
+Slack (MET) :             2.795ns  (required time - arrival time)
+  Source:                 FFT/j_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            FFT/p_ri_q0/B[8]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.575ns  (logic 2.356ns (35.834%)  route 4.219ns (64.166%))
+  Logic Levels:           7  (CARRY4=2 LUT1=1 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.062ns = ( 12.062 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.385ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.905     0.905 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.705    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.801 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.584     2.385    FFT/clk_IBUF_BUFG
+                         FDRE                                         r  FFT/j_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.456     2.841 r  FFT/j_reg[0]/Q
+                         net (fo=16, unplaced)        1.019     3.860    FFT/j_reg_n_0_[0]
+                         LUT6 (Prop_lut6_I0_O)        0.295     4.155 r  FFT/g0_b0_i_7/O
+                         net (fo=2, unplaced)         0.460     4.615    FFT/g0_b0_i_7_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.739 r  FFT/g0_b0_i_5/O
+                         net (fo=32, unplaced)        0.520     5.259    FFT/sel[4]
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.383 f  FFT/g0_b0__0/O
+                         net (fo=2, unplaced)         0.460     5.843    FFT/g0_b0__0_n_0
+                         LUT1 (Prop_lut1_I0_O)        0.124     5.967 r  FFT/p_ri_q0_i_120/O
+                         net (fo=1, unplaced)         0.333     6.300    FFT/p_ri_q0_i_120_n_0
+                         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.595     6.895 r  FFT/p_ri_q0_i_38/CO[3]
+                         net (fo=1, unplaced)         0.009     6.904    FFT/p_ri_q0_i_38_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.331     7.235 r  FFT/p_ri_q0_i_37/O[3]
+                         net (fo=1, unplaced)         0.618     7.853    FFT/wi_q2[8]
+                         LUT4 (Prop_lut4_I1_O)        0.307     8.160 r  FFT/p_ri_q0_i_8/O
+                         net (fo=4, unplaced)         0.800     8.960    FFT/p_ri_q0_i_8_n_0
+                         DSP48E1                                      r  FFT/p_ri_q0/B[8]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  clk
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.772    10.772 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.532    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.623 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.439    12.062    FFT/clk_IBUF_BUFG
+                         DSP48E1                                      r  FFT/p_ri_q0/CLK
+                         clock pessimism              0.178    12.240    <hidden>
+                         clock uncertainty           -0.035    12.205    <hidden>
+                         DSP48E1 (Setup_dsp48e1_CLK_B[8])
+                                                     -0.450    11.755    FFT/p_ri_q0
+  -------------------------------------------------------------------
+                         required time                         11.755    <hidden>
+                         arrival time                          -8.960    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  2.795    <hidden>
+
+Slack (MET) :             2.808ns  (required time - arrival time)
+  Source:                 FFT/j_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            FFT/p_ii_q0/B[15]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.562ns  (logic 2.509ns (38.237%)  route 4.053ns (61.763%))
+  Logic Levels:           9  (CARRY4=4 LUT1=1 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.062ns = ( 12.062 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.385ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.905     0.905 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.705    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.801 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.584     2.385    FFT/clk_IBUF_BUFG
+                         FDRE                                         r  FFT/j_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.456     2.841 r  FFT/j_reg[0]/Q
+                         net (fo=16, unplaced)        1.019     3.860    FFT/j_reg_n_0_[0]
+                         LUT6 (Prop_lut6_I0_O)        0.295     4.155 r  FFT/g0_b0_i_7/O
+                         net (fo=2, unplaced)         0.460     4.615    FFT/g0_b0_i_7_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.739 r  FFT/g0_b0_i_5/O
+                         net (fo=32, unplaced)        0.520     5.259    FFT/sel[4]
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.383 f  FFT/g0_b0__0/O
+                         net (fo=2, unplaced)         0.460     5.843    FFT/g0_b0__0_n_0
+                         LUT1 (Prop_lut1_I0_O)        0.124     5.967 r  FFT/p_ri_q0_i_120/O
+                         net (fo=1, unplaced)         0.333     6.300    FFT/p_ri_q0_i_120_n_0
+                         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.595     6.895 r  FFT/p_ri_q0_i_38/CO[3]
+                         net (fo=1, unplaced)         0.009     6.904    FFT/p_ri_q0_i_38_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.021 r  FFT/p_ri_q0_i_37/CO[3]
+                         net (fo=1, unplaced)         0.000     7.021    FFT/p_ri_q0_i_37_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.138 r  FFT/p_ri_q0_i_36/CO[3]
+                         net (fo=1, unplaced)         0.000     7.138    FFT/p_ri_q0_i_36_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256     7.394 r  FFT/p_ri_q0_i_34/O[2]
+                         net (fo=1, unplaced)         0.452     7.846    FFT/wi_q2[15]
+                         LUT4 (Prop_lut4_I1_O)        0.301     8.147 r  FFT/p_ri_q0_i_1/O
+                         net (fo=36, unplaced)        0.800     8.947    FFT/p_ri_q0_i_1_n_0
+                         DSP48E1                                      r  FFT/p_ii_q0/B[15]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  clk
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.772    10.772 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.532    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.623 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.439    12.062    FFT/clk_IBUF_BUFG
+                         DSP48E1                                      r  FFT/p_ii_q0/CLK
+                         clock pessimism              0.178    12.240    <hidden>
+                         clock uncertainty           -0.035    12.205    <hidden>
+                         DSP48E1 (Setup_dsp48e1_CLK_B[15])
+                                                     -0.450    11.755    FFT/p_ii_q0
+  -------------------------------------------------------------------
+                         required time                         11.755    <hidden>
+                         arrival time                          -8.947    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  2.808    <hidden>
+
+Slack (MET) :             2.808ns  (required time - arrival time)
+  Source:                 FFT/j_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            FFT/p_ii_q0/B[16]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.562ns  (logic 2.509ns (38.237%)  route 4.053ns (61.763%))
+  Logic Levels:           9  (CARRY4=4 LUT1=1 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.062ns = ( 12.062 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.385ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.905     0.905 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.705    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.801 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.584     2.385    FFT/clk_IBUF_BUFG
+                         FDRE                                         r  FFT/j_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.456     2.841 r  FFT/j_reg[0]/Q
+                         net (fo=16, unplaced)        1.019     3.860    FFT/j_reg_n_0_[0]
+                         LUT6 (Prop_lut6_I0_O)        0.295     4.155 r  FFT/g0_b0_i_7/O
+                         net (fo=2, unplaced)         0.460     4.615    FFT/g0_b0_i_7_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.739 r  FFT/g0_b0_i_5/O
+                         net (fo=32, unplaced)        0.520     5.259    FFT/sel[4]
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.383 f  FFT/g0_b0__0/O
+                         net (fo=2, unplaced)         0.460     5.843    FFT/g0_b0__0_n_0
+                         LUT1 (Prop_lut1_I0_O)        0.124     5.967 r  FFT/p_ri_q0_i_120/O
+                         net (fo=1, unplaced)         0.333     6.300    FFT/p_ri_q0_i_120_n_0
+                         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.595     6.895 r  FFT/p_ri_q0_i_38/CO[3]
+                         net (fo=1, unplaced)         0.009     6.904    FFT/p_ri_q0_i_38_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.021 r  FFT/p_ri_q0_i_37/CO[3]
+                         net (fo=1, unplaced)         0.000     7.021    FFT/p_ri_q0_i_37_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.138 r  FFT/p_ri_q0_i_36/CO[3]
+                         net (fo=1, unplaced)         0.000     7.138    FFT/p_ri_q0_i_36_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256     7.394 r  FFT/p_ri_q0_i_34/O[2]
+                         net (fo=1, unplaced)         0.452     7.846    FFT/wi_q2[15]
+                         LUT4 (Prop_lut4_I1_O)        0.301     8.147 r  FFT/p_ri_q0_i_1/O
+                         net (fo=36, unplaced)        0.800     8.947    FFT/p_ri_q0_i_1_n_0
+                         DSP48E1                                      r  FFT/p_ii_q0/B[16]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  clk
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.772    10.772 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.532    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.623 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.439    12.062    FFT/clk_IBUF_BUFG
+                         DSP48E1                                      r  FFT/p_ii_q0/CLK
+                         clock pessimism              0.178    12.240    <hidden>
+                         clock uncertainty           -0.035    12.205    <hidden>
+                         DSP48E1 (Setup_dsp48e1_CLK_B[16])
+                                                     -0.450    11.755    FFT/p_ii_q0
+  -------------------------------------------------------------------
+                         required time                         11.755    <hidden>
+                         arrival time                          -8.947    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  2.808    <hidden>
+
+Slack (MET) :             2.808ns  (required time - arrival time)
+  Source:                 FFT/j_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            FFT/p_ii_q0/B[17]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.562ns  (logic 2.509ns (38.237%)  route 4.053ns (61.763%))
+  Logic Levels:           9  (CARRY4=4 LUT1=1 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.062ns = ( 12.062 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.385ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.905     0.905 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.705    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.801 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.584     2.385    FFT/clk_IBUF_BUFG
+                         FDRE                                         r  FFT/j_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.456     2.841 r  FFT/j_reg[0]/Q
+                         net (fo=16, unplaced)        1.019     3.860    FFT/j_reg_n_0_[0]
+                         LUT6 (Prop_lut6_I0_O)        0.295     4.155 r  FFT/g0_b0_i_7/O
+                         net (fo=2, unplaced)         0.460     4.615    FFT/g0_b0_i_7_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.739 r  FFT/g0_b0_i_5/O
+                         net (fo=32, unplaced)        0.520     5.259    FFT/sel[4]
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.383 f  FFT/g0_b0__0/O
+                         net (fo=2, unplaced)         0.460     5.843    FFT/g0_b0__0_n_0
+                         LUT1 (Prop_lut1_I0_O)        0.124     5.967 r  FFT/p_ri_q0_i_120/O
+                         net (fo=1, unplaced)         0.333     6.300    FFT/p_ri_q0_i_120_n_0
+                         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.595     6.895 r  FFT/p_ri_q0_i_38/CO[3]
+                         net (fo=1, unplaced)         0.009     6.904    FFT/p_ri_q0_i_38_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.021 r  FFT/p_ri_q0_i_37/CO[3]
+                         net (fo=1, unplaced)         0.000     7.021    FFT/p_ri_q0_i_37_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.138 r  FFT/p_ri_q0_i_36/CO[3]
+                         net (fo=1, unplaced)         0.000     7.138    FFT/p_ri_q0_i_36_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256     7.394 r  FFT/p_ri_q0_i_34/O[2]
+                         net (fo=1, unplaced)         0.452     7.846    FFT/wi_q2[15]
+                         LUT4 (Prop_lut4_I1_O)        0.301     8.147 r  FFT/p_ri_q0_i_1/O
+                         net (fo=36, unplaced)        0.800     8.947    FFT/p_ri_q0_i_1_n_0
+                         DSP48E1                                      r  FFT/p_ii_q0/B[17]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  clk
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.772    10.772 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.532    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.623 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.439    12.062    FFT/clk_IBUF_BUFG
+                         DSP48E1                                      r  FFT/p_ii_q0/CLK
+                         clock pessimism              0.178    12.240    <hidden>
+                         clock uncertainty           -0.035    12.205    <hidden>
+                         DSP48E1 (Setup_dsp48e1_CLK_B[17])
+                                                     -0.450    11.755    FFT/p_ii_q0
+  -------------------------------------------------------------------
+                         required time                         11.755    <hidden>
+                         arrival time                          -8.947    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  2.808    <hidden>
+
+Slack (MET) :             2.808ns  (required time - arrival time)
+  Source:                 FFT/j_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            FFT/p_ri_q0/B[15]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.562ns  (logic 2.509ns (38.237%)  route 4.053ns (61.763%))
+  Logic Levels:           9  (CARRY4=4 LUT1=1 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.062ns = ( 12.062 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.385ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.905     0.905 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.705    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.801 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.584     2.385    FFT/clk_IBUF_BUFG
+                         FDRE                                         r  FFT/j_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.456     2.841 r  FFT/j_reg[0]/Q
+                         net (fo=16, unplaced)        1.019     3.860    FFT/j_reg_n_0_[0]
+                         LUT6 (Prop_lut6_I0_O)        0.295     4.155 r  FFT/g0_b0_i_7/O
+                         net (fo=2, unplaced)         0.460     4.615    FFT/g0_b0_i_7_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.739 r  FFT/g0_b0_i_5/O
+                         net (fo=32, unplaced)        0.520     5.259    FFT/sel[4]
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.383 f  FFT/g0_b0__0/O
+                         net (fo=2, unplaced)         0.460     5.843    FFT/g0_b0__0_n_0
+                         LUT1 (Prop_lut1_I0_O)        0.124     5.967 r  FFT/p_ri_q0_i_120/O
+                         net (fo=1, unplaced)         0.333     6.300    FFT/p_ri_q0_i_120_n_0
+                         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.595     6.895 r  FFT/p_ri_q0_i_38/CO[3]
+                         net (fo=1, unplaced)         0.009     6.904    FFT/p_ri_q0_i_38_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.021 r  FFT/p_ri_q0_i_37/CO[3]
+                         net (fo=1, unplaced)         0.000     7.021    FFT/p_ri_q0_i_37_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.138 r  FFT/p_ri_q0_i_36/CO[3]
+                         net (fo=1, unplaced)         0.000     7.138    FFT/p_ri_q0_i_36_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256     7.394 r  FFT/p_ri_q0_i_34/O[2]
+                         net (fo=1, unplaced)         0.452     7.846    FFT/wi_q2[15]
+                         LUT4 (Prop_lut4_I1_O)        0.301     8.147 r  FFT/p_ri_q0_i_1/O
+                         net (fo=36, unplaced)        0.800     8.947    FFT/p_ri_q0_i_1_n_0
+                         DSP48E1                                      r  FFT/p_ri_q0/B[15]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  clk
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.772    10.772 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.532    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.623 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.439    12.062    FFT/clk_IBUF_BUFG
+                         DSP48E1                                      r  FFT/p_ri_q0/CLK
+                         clock pessimism              0.178    12.240    <hidden>
+                         clock uncertainty           -0.035    12.205    <hidden>
+                         DSP48E1 (Setup_dsp48e1_CLK_B[15])
+                                                     -0.450    11.755    FFT/p_ri_q0
+  -------------------------------------------------------------------
+                         required time                         11.755    <hidden>
+                         arrival time                          -8.947    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  2.808    <hidden>
+
+Slack (MET) :             2.808ns  (required time - arrival time)
+  Source:                 FFT/j_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            FFT/p_ri_q0/B[16]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.562ns  (logic 2.509ns (38.237%)  route 4.053ns (61.763%))
+  Logic Levels:           9  (CARRY4=4 LUT1=1 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.062ns = ( 12.062 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.385ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.905     0.905 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.705    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.801 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.584     2.385    FFT/clk_IBUF_BUFG
+                         FDRE                                         r  FFT/j_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.456     2.841 r  FFT/j_reg[0]/Q
+                         net (fo=16, unplaced)        1.019     3.860    FFT/j_reg_n_0_[0]
+                         LUT6 (Prop_lut6_I0_O)        0.295     4.155 r  FFT/g0_b0_i_7/O
+                         net (fo=2, unplaced)         0.460     4.615    FFT/g0_b0_i_7_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.739 r  FFT/g0_b0_i_5/O
+                         net (fo=32, unplaced)        0.520     5.259    FFT/sel[4]
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.383 f  FFT/g0_b0__0/O
+                         net (fo=2, unplaced)         0.460     5.843    FFT/g0_b0__0_n_0
+                         LUT1 (Prop_lut1_I0_O)        0.124     5.967 r  FFT/p_ri_q0_i_120/O
+                         net (fo=1, unplaced)         0.333     6.300    FFT/p_ri_q0_i_120_n_0
+                         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.595     6.895 r  FFT/p_ri_q0_i_38/CO[3]
+                         net (fo=1, unplaced)         0.009     6.904    FFT/p_ri_q0_i_38_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.021 r  FFT/p_ri_q0_i_37/CO[3]
+                         net (fo=1, unplaced)         0.000     7.021    FFT/p_ri_q0_i_37_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.138 r  FFT/p_ri_q0_i_36/CO[3]
+                         net (fo=1, unplaced)         0.000     7.138    FFT/p_ri_q0_i_36_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256     7.394 r  FFT/p_ri_q0_i_34/O[2]
+                         net (fo=1, unplaced)         0.452     7.846    FFT/wi_q2[15]
+                         LUT4 (Prop_lut4_I1_O)        0.301     8.147 r  FFT/p_ri_q0_i_1/O
+                         net (fo=36, unplaced)        0.800     8.947    FFT/p_ri_q0_i_1_n_0
+                         DSP48E1                                      r  FFT/p_ri_q0/B[16]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  clk
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.772    10.772 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.532    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.623 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.439    12.062    FFT/clk_IBUF_BUFG
+                         DSP48E1                                      r  FFT/p_ri_q0/CLK
+                         clock pessimism              0.178    12.240    <hidden>
+                         clock uncertainty           -0.035    12.205    <hidden>
+                         DSP48E1 (Setup_dsp48e1_CLK_B[16])
+                                                     -0.450    11.755    FFT/p_ri_q0
+  -------------------------------------------------------------------
+                         required time                         11.755    <hidden>
+                         arrival time                          -8.947    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  2.808    <hidden>
+
+Slack (MET) :             2.808ns  (required time - arrival time)
+  Source:                 FFT/j_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            FFT/p_ri_q0/B[17]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.562ns  (logic 2.509ns (38.237%)  route 4.053ns (61.763%))
+  Logic Levels:           9  (CARRY4=4 LUT1=1 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.062ns = ( 12.062 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.385ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.905     0.905 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.705    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.801 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.584     2.385    FFT/clk_IBUF_BUFG
+                         FDRE                                         r  FFT/j_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.456     2.841 r  FFT/j_reg[0]/Q
+                         net (fo=16, unplaced)        1.019     3.860    FFT/j_reg_n_0_[0]
+                         LUT6 (Prop_lut6_I0_O)        0.295     4.155 r  FFT/g0_b0_i_7/O
+                         net (fo=2, unplaced)         0.460     4.615    FFT/g0_b0_i_7_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.739 r  FFT/g0_b0_i_5/O
+                         net (fo=32, unplaced)        0.520     5.259    FFT/sel[4]
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.383 f  FFT/g0_b0__0/O
+                         net (fo=2, unplaced)         0.460     5.843    FFT/g0_b0__0_n_0
+                         LUT1 (Prop_lut1_I0_O)        0.124     5.967 r  FFT/p_ri_q0_i_120/O
+                         net (fo=1, unplaced)         0.333     6.300    FFT/p_ri_q0_i_120_n_0
+                         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.595     6.895 r  FFT/p_ri_q0_i_38/CO[3]
+                         net (fo=1, unplaced)         0.009     6.904    FFT/p_ri_q0_i_38_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.021 r  FFT/p_ri_q0_i_37/CO[3]
+                         net (fo=1, unplaced)         0.000     7.021    FFT/p_ri_q0_i_37_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.138 r  FFT/p_ri_q0_i_36/CO[3]
+                         net (fo=1, unplaced)         0.000     7.138    FFT/p_ri_q0_i_36_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256     7.394 r  FFT/p_ri_q0_i_34/O[2]
+                         net (fo=1, unplaced)         0.452     7.846    FFT/wi_q2[15]
+                         LUT4 (Prop_lut4_I1_O)        0.301     8.147 r  FFT/p_ri_q0_i_1/O
+                         net (fo=36, unplaced)        0.800     8.947    FFT/p_ri_q0_i_1_n_0
+                         DSP48E1                                      r  FFT/p_ri_q0/B[17]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  clk
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.772    10.772 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.532    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.623 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.439    12.062    FFT/clk_IBUF_BUFG
+                         DSP48E1                                      r  FFT/p_ri_q0/CLK
+                         clock pessimism              0.178    12.240    <hidden>
+                         clock uncertainty           -0.035    12.205    <hidden>
+                         DSP48E1 (Setup_dsp48e1_CLK_B[17])
+                                                     -0.450    11.755    FFT/p_ri_q0
+  -------------------------------------------------------------------
+                         required time                         11.755    <hidden>
+                         arrival time                          -8.947    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  2.808    <hidden>
+
+Slack (MET) :             2.862ns  (required time - arrival time)
+  Source:                 FFT/j_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            FFT/p_ii_q0/B[14]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.508ns  (logic 2.595ns (39.876%)  route 3.913ns (60.124%))
+  Logic Levels:           9  (CARRY4=4 LUT1=1 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.062ns = ( 12.062 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.385ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.905     0.905 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.705    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.801 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.584     2.385    FFT/clk_IBUF_BUFG
+                         FDRE                                         r  FFT/j_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.456     2.841 r  FFT/j_reg[0]/Q
+                         net (fo=16, unplaced)        1.019     3.860    FFT/j_reg_n_0_[0]
+                         LUT6 (Prop_lut6_I0_O)        0.295     4.155 r  FFT/g0_b0_i_7/O
+                         net (fo=2, unplaced)         0.460     4.615    FFT/g0_b0_i_7_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.739 r  FFT/g0_b0_i_5/O
+                         net (fo=32, unplaced)        0.520     5.259    FFT/sel[4]
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.383 f  FFT/g0_b0__0/O
+                         net (fo=2, unplaced)         0.460     5.843    FFT/g0_b0__0_n_0
+                         LUT1 (Prop_lut1_I0_O)        0.124     5.967 r  FFT/p_ri_q0_i_120/O
+                         net (fo=1, unplaced)         0.333     6.300    FFT/p_ri_q0_i_120_n_0
+                         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.595     6.895 r  FFT/p_ri_q0_i_38/CO[3]
+                         net (fo=1, unplaced)         0.009     6.904    FFT/p_ri_q0_i_38_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.021 r  FFT/p_ri_q0_i_37/CO[3]
+                         net (fo=1, unplaced)         0.000     7.021    FFT/p_ri_q0_i_37_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.138 r  FFT/p_ri_q0_i_36/CO[3]
+                         net (fo=1, unplaced)         0.000     7.138    FFT/p_ri_q0_i_36_n_0
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.337     7.475 r  FFT/p_ri_q0_i_34/O[1]
+                         net (fo=1, unplaced)         0.312     7.787    FFT/wi_q2[14]
+                         LUT4 (Prop_lut4_I1_O)        0.306     8.093 r  FFT/p_ri_q0_i_2/O
+                         net (fo=4, unplaced)         0.800     8.893    FFT/p_ri_q0_i_2_n_0
+                         DSP48E1                                      r  FFT/p_ii_q0/B[14]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  clk
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.772    10.772 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.532    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.623 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.439    12.062    FFT/clk_IBUF_BUFG
+                         DSP48E1                                      r  FFT/p_ii_q0/CLK
+                         clock pessimism              0.178    12.240    <hidden>
+                         clock uncertainty           -0.035    12.205    <hidden>
+                         DSP48E1 (Setup_dsp48e1_CLK_B[14])
+                                                     -0.450    11.755    FFT/p_ii_q0
+  -------------------------------------------------------------------
+                         required time                         11.755    <hidden>
+                         arrival time                          -8.893    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  2.862    <hidden>
+
+Slack (MET) :             2.862ns  (required time - arrival time)
+  Source:                 FFT/j_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            FFT/p_ri_q0/B[14]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.508ns  (logic 2.595ns (39.876%)  route 3.913ns (60.124%))
+  Logic Levels:           9  (CARRY4=4 LUT1=1 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.062ns = ( 12.062 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.385ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.905     0.905 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.705    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.801 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.584     2.385    FFT/clk_IBUF_BUFG
+                         FDRE                                         r  FFT/j_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.456     2.841 r  FFT/j_reg[0]/Q
+                         net (fo=16, unplaced)        1.019     3.860    FFT/j_reg_n_0_[0]
+                         LUT6 (Prop_lut6_I0_O)        0.295     4.155 r  FFT/g0_b0_i_7/O
+                         net (fo=2, unplaced)         0.460     4.615    FFT/g0_b0_i_7_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.739 r  FFT/g0_b0_i_5/O
+                         net (fo=32, unplaced)        0.520     5.259    FFT/sel[4]
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.383 f  FFT/g0_b0__0/O
+                         net (fo=2, unplaced)         0.460     5.843    FFT/g0_b0__0_n_0
+                         LUT1 (Prop_lut1_I0_O)        0.124     5.967 r  FFT/p_ri_q0_i_120/O
+                         net (fo=1, unplaced)         0.333     6.300    FFT/p_ri_q0_i_120_n_0
+                         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.595     6.895 r  FFT/p_ri_q0_i_38/CO[3]
+                         net (fo=1, unplaced)         0.009     6.904    FFT/p_ri_q0_i_38_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.021 r  FFT/p_ri_q0_i_37/CO[3]
+                         net (fo=1, unplaced)         0.000     7.021    FFT/p_ri_q0_i_37_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.138 r  FFT/p_ri_q0_i_36/CO[3]
+                         net (fo=1, unplaced)         0.000     7.138    FFT/p_ri_q0_i_36_n_0
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.337     7.475 r  FFT/p_ri_q0_i_34/O[1]
+                         net (fo=1, unplaced)         0.312     7.787    FFT/wi_q2[14]
+                         LUT4 (Prop_lut4_I1_O)        0.306     8.093 r  FFT/p_ri_q0_i_2/O
+                         net (fo=4, unplaced)         0.800     8.893    FFT/p_ri_q0_i_2_n_0
+                         DSP48E1                                      r  FFT/p_ri_q0/B[14]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  clk
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.772    10.772 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.532    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.623 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.439    12.062    FFT/clk_IBUF_BUFG
+                         DSP48E1                                      r  FFT/p_ri_q0/CLK
+                         clock pessimism              0.178    12.240    <hidden>
+                         clock uncertainty           -0.035    12.205    <hidden>
+                         DSP48E1 (Setup_dsp48e1_CLK_B[14])
+                                                     -0.450    11.755    FFT/p_ri_q0
+  -------------------------------------------------------------------
+                         required time                         11.755    <hidden>
+                         arrival time                          -8.893    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  2.862    <hidden>
+
+Slack (MET) :             2.883ns  (required time - arrival time)
+  Source:                 FFT/j_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            FFT/p_ii_q_reg/A[8]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.575ns  (logic 2.356ns (35.834%)  route 4.219ns (64.166%))
+  Logic Levels:           7  (CARRY4=2 LUT1=1 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.062ns = ( 12.062 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.385ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.905     0.905 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.705    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.801 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.584     2.385    FFT/clk_IBUF_BUFG
+                         FDRE                                         r  FFT/j_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.456     2.841 r  FFT/j_reg[0]/Q
+                         net (fo=16, unplaced)        1.019     3.860    FFT/j_reg_n_0_[0]
+                         LUT6 (Prop_lut6_I0_O)        0.295     4.155 r  FFT/g0_b0_i_7/O
+                         net (fo=2, unplaced)         0.460     4.615    FFT/g0_b0_i_7_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.739 r  FFT/g0_b0_i_5/O
+                         net (fo=32, unplaced)        0.520     5.259    FFT/sel[4]
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.383 f  FFT/g0_b0__0/O
+                         net (fo=2, unplaced)         0.460     5.843    FFT/g0_b0__0_n_0
+                         LUT1 (Prop_lut1_I0_O)        0.124     5.967 r  FFT/p_ri_q0_i_120/O
+                         net (fo=1, unplaced)         0.333     6.300    FFT/p_ri_q0_i_120_n_0
+                         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.595     6.895 r  FFT/p_ri_q0_i_38/CO[3]
+                         net (fo=1, unplaced)         0.009     6.904    FFT/p_ri_q0_i_38_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.331     7.235 r  FFT/p_ri_q0_i_37/O[3]
+                         net (fo=1, unplaced)         0.618     7.853    FFT/wi_q2[8]
+                         LUT4 (Prop_lut4_I1_O)        0.307     8.160 r  FFT/p_ri_q0_i_8/O
+                         net (fo=4, unplaced)         0.800     8.960    FFT/p_ri_q0_i_8_n_0
+                         DSP48E1                                      r  FFT/p_ii_q_reg/A[8]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  clk
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.772    10.772 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.532    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.623 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.439    12.062    FFT/clk_IBUF_BUFG
+                         DSP48E1                                      r  FFT/p_ii_q_reg/CLK
+                         clock pessimism              0.178    12.240    <hidden>
+                         clock uncertainty           -0.035    12.205    <hidden>
+                         DSP48E1 (Setup_dsp48e1_CLK_A[8])
+                                                     -0.362    11.843    FFT/p_ii_q_reg
+  -------------------------------------------------------------------
+                         required time                         11.843    <hidden>
+                         arrival time                          -8.960    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  2.883    <hidden>
+
+Slack (MET) :             2.883ns  (required time - arrival time)
+  Source:                 FFT/j_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            FFT/p_ri_q_reg/A[8]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.575ns  (logic 2.356ns (35.834%)  route 4.219ns (64.166%))
+  Logic Levels:           7  (CARRY4=2 LUT1=1 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.062ns = ( 12.062 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.385ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.905     0.905 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.705    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.801 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.584     2.385    FFT/clk_IBUF_BUFG
+                         FDRE                                         r  FFT/j_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.456     2.841 r  FFT/j_reg[0]/Q
+                         net (fo=16, unplaced)        1.019     3.860    FFT/j_reg_n_0_[0]
+                         LUT6 (Prop_lut6_I0_O)        0.295     4.155 r  FFT/g0_b0_i_7/O
+                         net (fo=2, unplaced)         0.460     4.615    FFT/g0_b0_i_7_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.739 r  FFT/g0_b0_i_5/O
+                         net (fo=32, unplaced)        0.520     5.259    FFT/sel[4]
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.383 f  FFT/g0_b0__0/O
+                         net (fo=2, unplaced)         0.460     5.843    FFT/g0_b0__0_n_0
+                         LUT1 (Prop_lut1_I0_O)        0.124     5.967 r  FFT/p_ri_q0_i_120/O
+                         net (fo=1, unplaced)         0.333     6.300    FFT/p_ri_q0_i_120_n_0
+                         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.595     6.895 r  FFT/p_ri_q0_i_38/CO[3]
+                         net (fo=1, unplaced)         0.009     6.904    FFT/p_ri_q0_i_38_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.331     7.235 r  FFT/p_ri_q0_i_37/O[3]
+                         net (fo=1, unplaced)         0.618     7.853    FFT/wi_q2[8]
+                         LUT4 (Prop_lut4_I1_O)        0.307     8.160 r  FFT/p_ri_q0_i_8/O
+                         net (fo=4, unplaced)         0.800     8.960    FFT/p_ri_q0_i_8_n_0
+                         DSP48E1                                      r  FFT/p_ri_q_reg/A[8]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  clk
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.772    10.772 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.532    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.623 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.439    12.062    FFT/clk_IBUF_BUFG
+                         DSP48E1                                      r  FFT/p_ri_q_reg/CLK
+                         clock pessimism              0.178    12.240    <hidden>
+                         clock uncertainty           -0.035    12.205    <hidden>
+                         DSP48E1 (Setup_dsp48e1_CLK_A[8])
+                                                     -0.362    11.843    FFT/p_ri_q_reg
+  -------------------------------------------------------------------
+                         required time                         11.843    <hidden>
+                         arrival time                          -8.960    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  2.883    <hidden>
+
+Slack (MET) :             2.896ns  (required time - arrival time)
+  Source:                 FFT/j_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            FFT/p_ii_q_reg/A[15]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.562ns  (logic 2.509ns (38.237%)  route 4.053ns (61.763%))
+  Logic Levels:           9  (CARRY4=4 LUT1=1 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.062ns = ( 12.062 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.385ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.905     0.905 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.705    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.801 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.584     2.385    FFT/clk_IBUF_BUFG
+                         FDRE                                         r  FFT/j_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.456     2.841 r  FFT/j_reg[0]/Q
+                         net (fo=16, unplaced)        1.019     3.860    FFT/j_reg_n_0_[0]
+                         LUT6 (Prop_lut6_I0_O)        0.295     4.155 r  FFT/g0_b0_i_7/O
+                         net (fo=2, unplaced)         0.460     4.615    FFT/g0_b0_i_7_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.739 r  FFT/g0_b0_i_5/O
+                         net (fo=32, unplaced)        0.520     5.259    FFT/sel[4]
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.383 f  FFT/g0_b0__0/O
+                         net (fo=2, unplaced)         0.460     5.843    FFT/g0_b0__0_n_0
+                         LUT1 (Prop_lut1_I0_O)        0.124     5.967 r  FFT/p_ri_q0_i_120/O
+                         net (fo=1, unplaced)         0.333     6.300    FFT/p_ri_q0_i_120_n_0
+                         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.595     6.895 r  FFT/p_ri_q0_i_38/CO[3]
+                         net (fo=1, unplaced)         0.009     6.904    FFT/p_ri_q0_i_38_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.021 r  FFT/p_ri_q0_i_37/CO[3]
+                         net (fo=1, unplaced)         0.000     7.021    FFT/p_ri_q0_i_37_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.138 r  FFT/p_ri_q0_i_36/CO[3]
+                         net (fo=1, unplaced)         0.000     7.138    FFT/p_ri_q0_i_36_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256     7.394 r  FFT/p_ri_q0_i_34/O[2]
+                         net (fo=1, unplaced)         0.452     7.846    FFT/wi_q2[15]
+                         LUT4 (Prop_lut4_I1_O)        0.301     8.147 r  FFT/p_ri_q0_i_1/O
+                         net (fo=36, unplaced)        0.800     8.947    FFT/p_ri_q0_i_1_n_0
+                         DSP48E1                                      r  FFT/p_ii_q_reg/A[15]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  clk
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.772    10.772 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.532    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.623 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.439    12.062    FFT/clk_IBUF_BUFG
+                         DSP48E1                                      r  FFT/p_ii_q_reg/CLK
+                         clock pessimism              0.178    12.240    <hidden>
+                         clock uncertainty           -0.035    12.205    <hidden>
+                         DSP48E1 (Setup_dsp48e1_CLK_A[15])
+                                                     -0.362    11.843    FFT/p_ii_q_reg
+  -------------------------------------------------------------------
+                         required time                         11.843    <hidden>
+                         arrival time                          -8.947    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  2.896    <hidden>
+
+Slack (MET) :             2.896ns  (required time - arrival time)
+  Source:                 FFT/j_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            FFT/p_ii_q_reg/A[16]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.562ns  (logic 2.509ns (38.237%)  route 4.053ns (61.763%))
+  Logic Levels:           9  (CARRY4=4 LUT1=1 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.062ns = ( 12.062 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.385ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.905     0.905 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.705    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.801 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.584     2.385    FFT/clk_IBUF_BUFG
+                         FDRE                                         r  FFT/j_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.456     2.841 r  FFT/j_reg[0]/Q
+                         net (fo=16, unplaced)        1.019     3.860    FFT/j_reg_n_0_[0]
+                         LUT6 (Prop_lut6_I0_O)        0.295     4.155 r  FFT/g0_b0_i_7/O
+                         net (fo=2, unplaced)         0.460     4.615    FFT/g0_b0_i_7_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.739 r  FFT/g0_b0_i_5/O
+                         net (fo=32, unplaced)        0.520     5.259    FFT/sel[4]
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.383 f  FFT/g0_b0__0/O
+                         net (fo=2, unplaced)         0.460     5.843    FFT/g0_b0__0_n_0
+                         LUT1 (Prop_lut1_I0_O)        0.124     5.967 r  FFT/p_ri_q0_i_120/O
+                         net (fo=1, unplaced)         0.333     6.300    FFT/p_ri_q0_i_120_n_0
+                         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.595     6.895 r  FFT/p_ri_q0_i_38/CO[3]
+                         net (fo=1, unplaced)         0.009     6.904    FFT/p_ri_q0_i_38_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.021 r  FFT/p_ri_q0_i_37/CO[3]
+                         net (fo=1, unplaced)         0.000     7.021    FFT/p_ri_q0_i_37_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.138 r  FFT/p_ri_q0_i_36/CO[3]
+                         net (fo=1, unplaced)         0.000     7.138    FFT/p_ri_q0_i_36_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256     7.394 r  FFT/p_ri_q0_i_34/O[2]
+                         net (fo=1, unplaced)         0.452     7.846    FFT/wi_q2[15]
+                         LUT4 (Prop_lut4_I1_O)        0.301     8.147 r  FFT/p_ri_q0_i_1/O
+                         net (fo=36, unplaced)        0.800     8.947    FFT/p_ri_q0_i_1_n_0
+                         DSP48E1                                      r  FFT/p_ii_q_reg/A[16]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  clk
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.772    10.772 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.532    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.623 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.439    12.062    FFT/clk_IBUF_BUFG
+                         DSP48E1                                      r  FFT/p_ii_q_reg/CLK
+                         clock pessimism              0.178    12.240    <hidden>
+                         clock uncertainty           -0.035    12.205    <hidden>
+                         DSP48E1 (Setup_dsp48e1_CLK_A[16])
+                                                     -0.362    11.843    FFT/p_ii_q_reg
+  -------------------------------------------------------------------
+                         required time                         11.843    <hidden>
+                         arrival time                          -8.947    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  2.896    <hidden>
+
+Slack (MET) :             2.896ns  (required time - arrival time)
+  Source:                 FFT/j_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            FFT/p_ii_q_reg/A[17]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.562ns  (logic 2.509ns (38.237%)  route 4.053ns (61.763%))
+  Logic Levels:           9  (CARRY4=4 LUT1=1 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.062ns = ( 12.062 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.385ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.905     0.905 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.705    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.801 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.584     2.385    FFT/clk_IBUF_BUFG
+                         FDRE                                         r  FFT/j_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.456     2.841 r  FFT/j_reg[0]/Q
+                         net (fo=16, unplaced)        1.019     3.860    FFT/j_reg_n_0_[0]
+                         LUT6 (Prop_lut6_I0_O)        0.295     4.155 r  FFT/g0_b0_i_7/O
+                         net (fo=2, unplaced)         0.460     4.615    FFT/g0_b0_i_7_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.739 r  FFT/g0_b0_i_5/O
+                         net (fo=32, unplaced)        0.520     5.259    FFT/sel[4]
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.383 f  FFT/g0_b0__0/O
+                         net (fo=2, unplaced)         0.460     5.843    FFT/g0_b0__0_n_0
+                         LUT1 (Prop_lut1_I0_O)        0.124     5.967 r  FFT/p_ri_q0_i_120/O
+                         net (fo=1, unplaced)         0.333     6.300    FFT/p_ri_q0_i_120_n_0
+                         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.595     6.895 r  FFT/p_ri_q0_i_38/CO[3]
+                         net (fo=1, unplaced)         0.009     6.904    FFT/p_ri_q0_i_38_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.021 r  FFT/p_ri_q0_i_37/CO[3]
+                         net (fo=1, unplaced)         0.000     7.021    FFT/p_ri_q0_i_37_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.138 r  FFT/p_ri_q0_i_36/CO[3]
+                         net (fo=1, unplaced)         0.000     7.138    FFT/p_ri_q0_i_36_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256     7.394 r  FFT/p_ri_q0_i_34/O[2]
+                         net (fo=1, unplaced)         0.452     7.846    FFT/wi_q2[15]
+                         LUT4 (Prop_lut4_I1_O)        0.301     8.147 r  FFT/p_ri_q0_i_1/O
+                         net (fo=36, unplaced)        0.800     8.947    FFT/p_ri_q0_i_1_n_0
+                         DSP48E1                                      r  FFT/p_ii_q_reg/A[17]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  clk
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.772    10.772 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.532    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.623 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.439    12.062    FFT/clk_IBUF_BUFG
+                         DSP48E1                                      r  FFT/p_ii_q_reg/CLK
+                         clock pessimism              0.178    12.240    <hidden>
+                         clock uncertainty           -0.035    12.205    <hidden>
+                         DSP48E1 (Setup_dsp48e1_CLK_A[17])
+                                                     -0.362    11.843    FFT/p_ii_q_reg
+  -------------------------------------------------------------------
+                         required time                         11.843    <hidden>
+                         arrival time                          -8.947    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  2.896    <hidden>
+
+Slack (MET) :             2.896ns  (required time - arrival time)
+  Source:                 FFT/j_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            FFT/p_ii_q_reg/A[18]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.562ns  (logic 2.509ns (38.237%)  route 4.053ns (61.763%))
+  Logic Levels:           9  (CARRY4=4 LUT1=1 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.062ns = ( 12.062 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.385ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.905     0.905 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.705    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.801 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.584     2.385    FFT/clk_IBUF_BUFG
+                         FDRE                                         r  FFT/j_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.456     2.841 r  FFT/j_reg[0]/Q
+                         net (fo=16, unplaced)        1.019     3.860    FFT/j_reg_n_0_[0]
+                         LUT6 (Prop_lut6_I0_O)        0.295     4.155 r  FFT/g0_b0_i_7/O
+                         net (fo=2, unplaced)         0.460     4.615    FFT/g0_b0_i_7_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     4.739 r  FFT/g0_b0_i_5/O
+                         net (fo=32, unplaced)        0.520     5.259    FFT/sel[4]
+                         LUT5 (Prop_lut5_I4_O)        0.124     5.383 f  FFT/g0_b0__0/O
+                         net (fo=2, unplaced)         0.460     5.843    FFT/g0_b0__0_n_0
+                         LUT1 (Prop_lut1_I0_O)        0.124     5.967 r  FFT/p_ri_q0_i_120/O
+                         net (fo=1, unplaced)         0.333     6.300    FFT/p_ri_q0_i_120_n_0
+                         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.595     6.895 r  FFT/p_ri_q0_i_38/CO[3]
+                         net (fo=1, unplaced)         0.009     6.904    FFT/p_ri_q0_i_38_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.021 r  FFT/p_ri_q0_i_37/CO[3]
+                         net (fo=1, unplaced)         0.000     7.021    FFT/p_ri_q0_i_37_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     7.138 r  FFT/p_ri_q0_i_36/CO[3]
+                         net (fo=1, unplaced)         0.000     7.138    FFT/p_ri_q0_i_36_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256     7.394 r  FFT/p_ri_q0_i_34/O[2]
+                         net (fo=1, unplaced)         0.452     7.846    FFT/wi_q2[15]
+                         LUT4 (Prop_lut4_I1_O)        0.301     8.147 r  FFT/p_ri_q0_i_1/O
+                         net (fo=36, unplaced)        0.800     8.947    FFT/p_ri_q0_i_1_n_0
+                         DSP48E1                                      r  FFT/p_ii_q_reg/A[18]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  clk
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.772    10.772 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.532    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.623 r  clk_IBUF_BUFG_inst/O
+                         net (fo=5201, unplaced)      0.439    12.062    FFT/clk_IBUF_BUFG
+                         DSP48E1                                      r  FFT/p_ii_q_reg/CLK
+                         clock pessimism              0.178    12.240    <hidden>
+                         clock uncertainty           -0.035    12.205    <hidden>
+                         DSP48E1 (Setup_dsp48e1_CLK_A[18])
+                                                     -0.362    11.843    FFT/p_ii_q_reg
+  -------------------------------------------------------------------
+                         required time                         11.843    <hidden>
+                         arrival time                          -8.947    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  2.896    <hidden>
+
+
+
+

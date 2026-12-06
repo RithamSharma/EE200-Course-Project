@@ -1,0 +1,11 @@
+set root [file normalize [file join [file dirname [info script]] ..]]
+read_verilog -sv [file join $root rtl ram_sdp.sv]
+read_verilog -sv [file join $root rtl fft64_iterative.sv]
+read_verilog -sv [file join $root rtl ee200_fpga_mixer_top.sv]
+synth_design -top ee200_fpga_mixer_top -part xc7s50csga324-1
+create_clock -period 10.000 -name clk [get_ports clk]
+file mkdir [file join $root results]
+report_utilization -file [file join $root results utilization_core_v3.txt]
+report_timing_summary -max_paths 20 -file [file join $root results timing_synth_core_v3.txt]
+report_timing -delay_type max -max_paths 20 -sort_by group -file [file join $root results critical_paths_v3.txt]
+write_checkpoint -force [file join $root results core_synth_v3.dcp]
